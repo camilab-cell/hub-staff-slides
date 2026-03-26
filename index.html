@@ -1,212 +1,208 @@
-import { useState } from "react";
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:#1a1a2e;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
+.nav{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.nb{padding:6px 12px;border-radius:20px;border:1.5px solid #444;background:transparent;color:#aaa;font-size:12px;cursor:pointer}
+.nb.on{background:#6366f1;border-color:#6366f1;color:#fff;font-weight:700}
+.card{width:100%;max-width:920px;background:#16213e;border-radius:16px;border:1px solid #2a2a4a;overflow:hidden;margin-bottom:12px}
+.hdr{background:#1a1a3e;border-bottom:1px solid #2a2a4a;padding:18px 26px}
+.hdr h1{font-size:19px;font-weight:700;color:#fff;margin-bottom:3px}
+.hdr p{font-size:13px;color:#8888aa}
+.body{padding:22px 26px;display:flex;gap:22px;flex-wrap:wrap}
+.lcol{flex:1;min-width:220px}
+.rcol{flex:0 0 320px;min-width:180px}
+.stag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;color:#6366f1}
+.step{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.snum{min-width:24px;height:24px;border-radius:50%;background:#6366f1;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stxt{font-size:13px;color:#ccc;line-height:1.6;padding-top:2px}
+.btag{font-size:10px;font-weight:700;color:#22c55e;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 8px}
+.ben{display:flex;gap:8px;margin-bottom:6px;font-size:13px;color:#aaa}
+.talk{margin:0 26px 20px;background:#1a1a0a;border:1px solid #3a3a00;border-radius:8px;padding:10px 14px}
+.tlbl{font-size:10px;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.talk p{font-size:13px;color:#d4c86a;line-height:1.6}
+.sslbl{font-size:10px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.ssimg{width:100%;border-radius:8px;display:block;margin-bottom:14px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ic{background:#0d0d2a;border:1px solid #2a2a4a;border-radius:10px;padding:12px 14px}
+.ic h3{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
+.ic p{font-size:11px;color:#7777aa}
+.pn{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:920px;margin-top:4px}
+.pn button{padding:8px 18px;border-radius:8px;border:1px solid #3a3a6a;background:transparent;color:#aaa;font-size:13px;cursor:pointer}
+.pn button:disabled{opacity:.3;cursor:not-allowed}
+.ct{font-size:11px;color:#5555aa}
+.sscol-title{font-size:10px;font-weight:700;color:#8888aa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+</style>
 
-const slides = [
-  {
-    id: 0,
-    title: "Privacy and Security",
-    subtitle: "Moxy x Hubstaff - Personal Devices",
-    intro: true,
-    talk: "We know you are using your own computer. These options are here to protect you, not to monitor you. Hubstaff only tracks activity during work sessions and does not touch your personal data.",
-    cards: [
-      { title: "Chrome Profile", desc: "Quick and easy - recommended first step" },
-      { title: "Separate Apple User", desc: "Full separation between work and personal" },
-      { title: "Do Not Disturb", desc: "Auto-silence distractions during work hours" },
-      { title: "Turn Off Notifications", desc: "Silence specific personal apps" },
-    ],
-    steps: [],
-    benefits: [],
-    screenshots: [],
-  },
-  {
-    id: 1,
-    title: "Option 1 - Chrome Profile",
-    subtitle: "Easiest and most important step",
-    talk: "Think of it like having two completely separate browsers on the same computer. Takes about 2 minutes.",
-    steps: [
-      "Click your profile icon at the top right corner of Chrome",
-      "Click Add Chrome Profile",
-      "The Set up your new Chrome profile screen appears - click Sign in",
-      "Enter your Moxy email and sign in",
-      "Done! Work now appears in the top-right of Chrome",
-    ],
-    benefits: [
-      "Work tabs, bookmarks and logins stay separate",
-      "No mixing personal Gmail or Slack",
-      "Switch profiles in 1 click",
-    ],
-    screenshots: [
-      { label: "Step 1-2: Add Chrome Profile", img: "Add chrome profile.png" },
-      { label: "Step 3: Set up Chrome profile", img: "Set up your chrome profile.png" },
-      { label: "Step 4: Sign in to Chrome", img: "Sign in to google chrome.png" },
-      { label: "Step 5: Done!", img: "open chrome.png" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Option 2 - Separate Apple User",
-    subtitle: "Best for total separation",
-    talk: "This is the full separation option. Once set up, just log into this user when you start working.",
-    steps: [
-      "Click the Apple menu at the top-left then System Settings",
-      "Scroll down and click Users and Groups",
-      "Click Add User",
-      "Enter your Mac password to unlock",
-      "Fill in Full Name: Moxy User, set a password, click Create User",
-      "Moxy User now appears in the list as Standard user",
-    ],
-    benefits: [
-      "Completely separates work vs personal",
-      "No accidental crossover",
-      "Feels like a company laptop on your own device",
-    ],
-    screenshots: [
-      { label: "Step 1: System Settings", img: "System Settings.png" },
-      { label: "Step 2-3: Users and Groups", img: "Users e groups and add user.png" },
-      { label: "Step 4: Enter password", img: "type your password to add a user.png" },
-      { label: "Step 5: Create User form", img: "type the name, the password and create user.png" },
-      { label: "Step 6: Done!", img: "you'll be able to see both profiles.png" },
-    ],
-  },
-  {
-    id: 3,
-    title: "Option 3 - Do Not Disturb",
-    subtitle: "Silences distractions automatically",
-    talk: "Set it once and forget it. Your Mac goes into focus mode every morning automatically.",
-    steps: [
-      "Apple menu then System Settings then Focus",
-      "You will see Do Not Disturb and Reduce Interruptions",
-      "Click Do Not Disturb",
-      "Under Set a Schedule set 09:00 to 17:00 every day",
-    ],
-    benefits: [
-      "No random texts or calls during work",
-      "Automatically turns on and off each day",
-    ],
-    screenshots: [
-      { label: "Step 2: Focus menu", img: "focus - dnd .png" },
-      { label: "Step 3-4: Do Not Disturb schedule", img: "click on do not disturb.png" },
-    ],
-  },
-  {
-    id: 4,
-    title: "Option 4 - Turn Off Notifications",
-    subtitle: "Silence specific personal apps",
-    talk: "Quick to do - go through the list and mute whatever you do not need during the day.",
-    steps: [
-      "Apple menu then System Settings then Notifications",
-      "You will see all apps under Application Notifications",
-      "Click an app such as Discord, FaceTime, or iMessage",
-      "Toggle Allow Notifications to OFF or keep ON but disable sounds and banners",
-    ],
-    benefits: [
-      "Eliminates interruptions",
-      "Keeps your focus entirely on work",
-    ],
-    screenshots: [
-      { label: "Step 2: Notifications list", img: "removing notifications.png" },
-      { label: "Step 3-4: Toggle off", img: "select any app and UNTOGGLE the allow notifications option.png" },
-    ],
-  },
-];
+<div class="nav" id="nav"></div>
+<div class="card" id="card"></div>
+<div class="pn">
+  <button id="bp" onclick="go(-1)">Previous</button>
+  <span class="ct" id="ct"></span>
+  <button id="bn" onclick="go(1)">Next</button>
+</div>
 
-function Img({ src, alt }) {
-  const [err, setErr] = useState(false);
-  if (err) {
-    return (
-      <div style={{ width: "100%", aspectRatio: "16/10", borderRadius: 8, background: "#0d0d2a", border: "2px dashed #3a3a6a", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <span style={{ fontSize: 11, color: "#5555aa" }}>Image not found</span>
-      </div>
-    );
+<script>
+var s0 = {
+  id: 0,
+  title: "Privacy and Security",
+  subtitle: "Moxy x Hubstaff - Personal Devices",
+  intro: true,
+  talk: "We know you are using your own computer. These options are here to protect you, not to monitor you. Hubstaff only tracks activity during work sessions and does not touch your personal data.",
+  cards: [
+    { title: "Chrome Profile", desc: "Quick and easy - recommended first step" },
+    { title: "Separate Apple User", desc: "Full separation between work and personal" },
+    { title: "Do Not Disturb", desc: "Auto-silence distractions during work hours" },
+    { title: "Turn Off Notifications", desc: "Silence specific personal apps" }
+  ],
+  steps: [], benefits: [], screenshots: []
+};
+
+var s1 = {
+  id: 1,
+  title: "Option 1 - Chrome Profile",
+  subtitle: "Easiest and most important step",
+  talk: "Think of it like having two completely separate browsers on the same computer. Takes about 2 minutes.",
+  steps: [
+    "Click your profile icon at the top right corner of Chrome",
+    "Click Add Chrome Profile",
+    "The Set up your new Chrome profile screen appears - click Sign in",
+    "Enter your Moxy email and sign in",
+    "Done - Work now appears in the top-right of Chrome"
+  ],
+  benefits: [
+    "Work tabs, bookmarks and logins stay separate",
+    "No mixing personal Gmail or Slack",
+    "Switch profiles in 1 click"
+  ],
+  screenshots: [
+    { label: "Step 1-2 - Add Chrome Profile", img: "Add chrome profile.png" },
+    { label: "Step 3 - Set up Chrome profile", img: "Set up your chrome profile.png" },
+    { label: "Step 4 - Sign in to Chrome", img: "Sign in to google chrome.png" },
+    { label: "Step 5 - Open Chrome Work", img: "open chrome.png" }
+  ]
+};
+
+var s2 = {
+  id: 2,
+  title: "Option 2 - Separate Apple User",
+  subtitle: "Best for total separation",
+  talk: "This is the full separation option. Once set up, just log into this user when you start working.",
+  steps: [
+    "Click the Apple menu at the top-left then System Settings",
+    "Scroll down and click Users and Groups",
+    "Click Add User",
+    "Enter your Mac password to unlock",
+    "Fill in Full Name: Moxy User, set a password, click Create User",
+    "Moxy User now appears in the list as Standard user"
+  ],
+  benefits: [
+    "Completely separates work vs personal",
+    "No accidental crossover",
+    "Feels like a company laptop on your own device"
+  ],
+  screenshots: [
+    { label: "Step 1 - System Settings", img: "System Settings.png" },
+    { label: "Step 2-3 - Users and Groups", img: "Users e groups and add user.png" },
+    { label: "Step 4 - Enter password", img: "type your password to add a user.png" },
+    { label: "Step 5 - Create User form", img: "type the name, the password and create user.png" },
+    { label: "Step 6 - Both profiles", img: "youll be able to see both profiles.png" }
+  ]
+};
+
+var s3 = {
+  id: 3,
+  title: "Option 3 - Do Not Disturb",
+  subtitle: "Silences distractions automatically",
+  talk: "Set it once and forget it. Your Mac goes into focus mode every morning automatically.",
+  steps: [
+    "Apple menu then System Settings then Focus",
+    "You will see Do Not Disturb and Reduce Interruptions",
+    "Click Do Not Disturb",
+    "Under Set a Schedule set 09:00 to 17:00 every day"
+  ],
+  benefits: [
+    "No random texts or calls during work",
+    "Automatically turns on and off each day"
+  ],
+  screenshots: [
+    { label: "Step 2 - Focus menu", img: "focus - dnd .png" },
+    { label: "Step 3-4 - Do Not Disturb schedule", img: "click on do not disturb.png" }
+  ]
+};
+
+var s4 = {
+  id: 4,
+  title: "Option 4 - Turn Off Notifications",
+  subtitle: "Silence specific personal apps",
+  talk: "Quick to do - go through the list and mute whatever you do not need during the day.",
+  steps: [
+    "Apple menu then System Settings then Notifications",
+    "You will see all apps under Application Notifications",
+    "Click an app such as Discord, FaceTime, or iMessage",
+    "Toggle Allow Notifications to OFF or keep ON but disable sounds and banners"
+  ],
+  benefits: [
+    "Eliminates interruptions",
+    "Keeps your focus entirely on work"
+  ],
+  screenshots: [
+    { label: "Step 2 - Notifications list", img: "removing notifications.png" },
+    { label: "Step 3-4 - Toggle off", img: "select any app and UNTOGGLE the allow notifications option.png" }
+  ]
+};
+
+var slides = [s0, s1, s2, s3, s4];
+var cur = 0;
+
+function render() {
+  var s = slides[cur];
+  document.getElementById("ct").textContent = (cur + 1) + " / " + slides.length;
+  document.getElementById("bp").disabled = cur === 0;
+  document.getElementById("bn").disabled = cur === slides.length - 1;
+
+  var nav = "";
+  for (var i = 0; i < slides.length; i++) {
+    var lbl = slides[i].title.replace("Option 1 - ", "").replace("Option 2 - ", "").replace("Option 3 - ", "").replace("Option 4 - ", "");
+    nav += "<button class=\"nb" + (i === cur ? " on" : "") + "\" onclick=\"jump(" + i + ")\">" + lbl + "</button>";
   }
-  return (
-    <img
-      src={src}
-      alt={alt}
-      onError={() => setErr(true)}
-      style={{ width: "100%", borderRadius: 8, display: "block" }}
-    />
-  );
+  document.getElementById("nav").innerHTML = nav;
+
+  var h = "<div class=\"hdr\"><h1>" + s.title + "</h1><p>" + s.subtitle + "</p></div>";
+  h += "<div class=\"body\">";
+
+  if (s.intro) {
+    h += "<div class=\"lcol\">";
+    h += "<p style=\"font-size:14px;color:#aaa;line-height:1.7;margin-bottom:16px;\">Keep work organized, reduce distractions, and protect your privacy without needing a second device.</p>";
+    h += "<div class=\"igrid\">";
+    for (var c = 0; c < s.cards.length; c++) {
+      h += "<div class=\"ic\"><h3>" + s.cards[c].title + "</h3><p>" + s.cards[c].desc + "</p></div>";
+    }
+    h += "</div></div>";
+  } else {
+    h += "<div class=\"lcol\"><div class=\"stag\">Steps</div>";
+    for (var j = 0; j < s.steps.length; j++) {
+      h += "<div class=\"step\"><div class=\"snum\">" + (j + 1) + "</div><div class=\"stxt\">" + s.steps[j] + "</div></div>";
+    }
+    h += "<div class=\"btag\">What this does</div>";
+    for (var b = 0; b < s.benefits.length; b++) {
+      h += "<div class=\"ben\"><span style=\"color:#22c55e\">+</span>" + s.benefits[b] + "</div>";
+    }
+    h += "</div>";
+    h += "<div class=\"rcol\"><div class=\"sscol-title\">Screenshots</div>";
+    for (var k = 0; k < s.screenshots.length; k++) {
+      h += "<div class=\"sslbl\">" + s.screenshots[k].label + "</div>";
+      h += "<img class=\"ssimg\" src=\"" + s.screenshots[k].img + "\" alt=\"" + s.screenshots[k].label + "\" onerror=\"this.style.display='none'\">";
+    }
+    h += "</div>";
+  }
+
+  h += "</div>";
+  h += "<div class=\"talk\"><div class=\"tlbl\">Talking points</div><p>" + s.talk + "</p></div>";
+  document.getElementById("card").innerHTML = h;
 }
 
-export default function App() {
-  const [cur, setCur] = useState(0);
-  const s = slides[cur];
+function jump(i) { cur = i; render(); }
+function go(d) { cur += d; render(); }
 
-  return (
-    <div style={{ fontFamily: "system-ui, sans-serif", background: "#1a1a2e", minHeight: "100vh", padding: 20, display: "flex", flexDirection: "column", alignItems: "center" }}>
-
-      <div style={{ display: "flex", gap: 6, marginBottom: 12, flexWrap: "wrap", justifyContent: "center" }}>
-        {slides.map((sl, i) => (
-          <button key={i} onClick={() => setCur(i)} style={{ padding: "6px 12px", borderRadius: 20, border: i === cur ? "2px solid #6366f1" : "1.5px solid #444", background: i === cur ? "#6366f1" : "transparent", color: i === cur ? "#fff" : "#aaa", fontSize: 12, cursor: "pointer" }}>
-            {sl.title.replace("Option 1 - ", "").replace("Option 2 - ", "").replace("Option 3 - ", "").replace("Option 4 - ", "")}
-          </button>
-        ))}
-      </div>
-
-      <div style={{ width: "100%", maxWidth: 920, background: "#16213e", borderRadius: 16, border: "1px solid #2a2a4a", overflow: "hidden" }}>
-
-        <div style={{ background: "#1a1a3e", borderBottom: "1px solid #2a2a4a", padding: "18px 26px" }}>
-          <div style={{ fontSize: 19, fontWeight: 700, color: "#fff" }}>{s.title}</div>
-          <div style={{ fontSize: 13, color: "#8888aa", marginTop: 3 }}>{s.subtitle}</div>
-        </div>
-
-        <div style={{ padding: "22px 26px", display: "flex", gap: 22, flexWrap: "wrap" }}>
-          {s.intro ? (
-            <div style={{ flex: 1 }}>
-              <p style={{ fontSize: 14, color: "#aaa", lineHeight: 1.7, marginBottom: 16 }}>
-                Keep work organized, reduce distractions, and protect your privacy without needing a second device.
-              </p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                {s.cards.map((c, i) => (
-                  <div key={i} style={{ background: "#0d0d2a", border: "1px solid #2a2a4a", borderRadius: 10, padding: "12px 14px" }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: "#fff", marginBottom: 4 }}>{c.title}</div>
-                    <div style={{ fontSize: 11, color: "#7777aa" }}>{c.desc}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <>
-              <div style={{ flex: 1, minWidth: 220 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: "#6366f1", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Steps</div>
-                {s.steps.map((st, i) => (
-                  <div key={i} style={{ display: "flex", gap: 10, marginBottom: 10, alignItems: "flex-start" }}>
-                    <div style={{ minWidth: 24, height: 24, borderRadius: "50%", background: "#6366f1", color: "#fff", fontSize: 11, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{i + 1}</div>
-                    <div style={{ fontSize: 13, color: "#ccc", lineHeight: 1.6, paddingTop: 2 }}>{st}</div>
-                  </div>
-                ))}
-                <div style={{ fontSize: 10, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: "0.08em", margin: "14px 0 8px" }}>What this does</div>
-                {s.benefits.map((b, i) => (
-                  <div key={i} style={{ display: "flex", gap: 8, marginBottom: 6, fontSize: 13, color: "#aaa" }}>
-                    <span style={{ color: "#22c55e" }}>+</span>{b}
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ flex: "0 0 320px", minWidth: 180, display: "flex", flexDirection: "column", gap: 16 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: "#8888aa", textTransform: "uppercase", letterSpacing: "0.08em" }}>Screenshots</div>
-                {s.screenshots.map((ss, i) => (
-                  <div key={i}>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: "#6366f1", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>{ss.label}</div>
-                    <Img src={ss.img} alt={ss.label} />
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
-        <div style={{ margin: "0 26px 20px", background: "#1a1a0a", border: "1px solid #3a3a00", borderRadius: 8, padding: "10px 14px" }}>
-          <div style={{ fontSize: 10, fontWeight: 700, color: "#fbbf24", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 5 }}>Talking points</div>
-          <p style={{ fontSize: 13, color: "#d4c86a", lineHeight: 1.6 }}>{s.talk}</p>
-        </div>
-      </div>
-
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", maxWidth: 920, marginTop: 12 }}>
-        <button onClick={() => setCur(c => c - 1)} disabled={cur === 0} style={{ padding: "8px 18px", borderRadius: 8, border: "1px solid #3a3a6a", background: "transparent", color: cur === 0 ? "#444" : "#aaa", cursor: cur === 0 ? "not-allowed" : "pointer", fontSize: 13 }}>Previous</button>
-        <span style={{ fontSize: 11, color: "#5555aa" }}>{cur + 1} / {slides.length}</span>
-        <button onClick={() => setCur(c => c + 1)} disabled={cur === slides.length - 1} style={{ padding: "8px 18px", borderRadius: 8, border: "1px solid #3a3a6a", background: "transparent", color: cur === slides.length - 1 ? "#444" : "#aaa", cursor: cur === slides.length - 1 ? "not-allowed" : "pointer", fontSize: 13 }}>Next</button>
-      </div>
-    </div>
-  );
-}
+render();
+</script>
