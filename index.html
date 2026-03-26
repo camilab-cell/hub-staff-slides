@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 
 const slides = [
   {
@@ -35,10 +35,10 @@ const slides = [
       "Switch profiles in 1 click",
     ],
     screenshots: [
-      { label: "Step 1-2: Profile menu", desc: "Click profile icon then Add Chrome Profile" },
-      { label: "Step 3: New profile screen", desc: "Set up new Chrome profile - Sign in" },
-      { label: "Step 4: Sign in to Chrome", desc: "Enter your Moxy email" },
-      { label: "Step 5: Done!", desc: "Work profile active in top-right corner" },
+      { label: "Step 1-2: Add Chrome Profile", img: "Add chrome profile.png" },
+      { label: "Step 3: Set up Chrome profile", img: "Set up your chrome profile.png" },
+      { label: "Step 4: Sign in to Chrome", img: "Sign in to google chrome.png" },
+      { label: "Step 5: Done!", img: "open chrome.png" },
     ],
   },
   {
@@ -60,11 +60,11 @@ const slides = [
       "Feels like a company laptop on your own device",
     ],
     screenshots: [
-      { label: "Step 1: Apple Menu", desc: "Apple menu then System Settings" },
-      { label: "Step 2-3: Users and Groups", desc: "Users and Groups then Add User" },
-      { label: "Step 4: Unlock", desc: "Enter your password to unlock" },
-      { label: "Step 5: Create User form", desc: "Fill in Moxy User details" },
-      { label: "Step 6: Done!", desc: "Moxy User appears in the list" },
+      { label: "Step 1: System Settings", img: "System Settings.png" },
+      { label: "Step 2-3: Users and Groups", img: "Users e groups and add user.png" },
+      { label: "Step 4: Enter password", img: "type your password to add a user.png" },
+      { label: "Step 5: Create User form", img: "type the name, the password and create user.png" },
+      { label: "Step 6: Done!", img: "you'll be able to see both profiles.png" },
     ],
   },
   {
@@ -83,9 +83,8 @@ const slides = [
       "Automatically turns on and off each day",
     ],
     screenshots: [
-      { label: "Step 1: Apple Menu", desc: "Apple menu then System Settings" },
-      { label: "Step 2: Focus menu", desc: "Do Not Disturb and Reduce Interruptions" },
-      { label: "Step 3-4: Do Not Disturb", desc: "Schedule set to 09:00-17:00 every day" },
+      { label: "Step 2: Focus menu", img: "focus - dnd .png" },
+      { label: "Step 3-4: Do Not Disturb schedule", img: "click on do not disturb.png" },
     ],
   },
   {
@@ -104,68 +103,34 @@ const slides = [
       "Keeps your focus entirely on work",
     ],
     screenshots: [
-      { label: "Step 1: Apple Menu", desc: "Apple menu then System Settings" },
-      { label: "Step 2: Notifications list", desc: "All apps under Application Notifications" },
-      { label: "Step 3-4: Per-app settings", desc: "Toggle Allow Notifications to OFF" },
+      { label: "Step 2: Notifications list", img: "removing notifications.png" },
+      { label: "Step 3-4: Toggle off", img: "select any app and UNTOGGLE the allow notifications option.png" },
     ],
   },
 ];
 
-function ImgSlot({ sid, idx, imgs, setImgs }) {
-  const ref = useRef();
-  const key = sid + "_" + idx;
-  const src = imgs[key];
-
-  function onFile(e) {
-    const f = e.target.files[0];
-    if (!f) return;
-    const r = new FileReader();
-    r.onload = (ev) => setImgs((p) => ({ ...p, [key]: ev.target.result }));
-    r.readAsDataURL(f);
+function Img({ src, alt }) {
+  const [err, setErr] = useState(false);
+  if (err) {
+    return (
+      <div style={{ width: "100%", aspectRatio: "16/10", borderRadius: 8, background: "#0d0d2a", border: "2px dashed #3a3a6a", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <span style={{ fontSize: 11, color: "#5555aa" }}>Image not found</span>
+      </div>
+    );
   }
-
-  function onRemove(e) {
-    e.stopPropagation();
-    setImgs((p) => { const n = { ...p }; delete n[key]; return n; });
-  }
-
   return (
-    <div
-      onClick={() => !src && ref.current.click()}
-      style={{
-        width: "100%", aspectRatio: "16/10", borderRadius: 8,
-        border: src ? "none" : "2px dashed #3a3a6a",
-        background: src ? "#000" : "#0d0d2a",
-        position: "relative", overflow: "hidden", cursor: src ? "default" : "pointer",
-        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4,
-      }}
-    >
-      <input ref={ref} type="file" accept="image/*" onChange={onFile} style={{ display: "none" }} />
-      {src ? (
-        <>
-          <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", top: 0, left: 0 }} />
-          <button onClick={onRemove} style={{ position: "absolute", top: 5, right: 5, zIndex: 9, background: "rgba(0,0,0,0.7)", border: "none", color: "#fff", borderRadius: "50%", width: 22, height: 22, cursor: "pointer", fontSize: 12 }}>x</button>
-        </>
-      ) : (
-        <>
-          <div style={{ fontSize: 20, opacity: 0.4 }}>+</div>
-          <div style={{ fontSize: 11, color: "#5555aa" }}>Click to upload</div>
-        </>
-      )}
-    </div>
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setErr(true)}
+      style={{ width: "100%", borderRadius: 8, display: "block" }}
+    />
   );
 }
 
 export default function App() {
   const [cur, setCur] = useState(0);
-  const [imgs, setImgs] = useState({});
   const s = slides[cur];
-
-  const btn = (label, disabled, onClick) => (
-    <button onClick={onClick} disabled={disabled} style={{ padding: "8px 18px", borderRadius: 8, border: "1px solid #3a3a6a", background: "transparent", color: disabled ? "#444" : "#aaa", cursor: disabled ? "not-allowed" : "pointer", fontSize: 13 }}>
-      {label}
-    </button>
-  );
 
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", background: "#1a1a2e", minHeight: "100vh", padding: 20, display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -218,13 +183,12 @@ export default function App() {
                 ))}
               </div>
 
-              <div style={{ flex: "0 0 280px", minWidth: 180, display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ flex: "0 0 320px", minWidth: 180, display: "flex", flexDirection: "column", gap: 16 }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: "#8888aa", textTransform: "uppercase", letterSpacing: "0.08em" }}>Screenshots</div>
                 {s.screenshots.map((ss, i) => (
                   <div key={i}>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: "#6366f1", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 3 }}>{ss.label}</div>
-                    <div style={{ fontSize: 11, color: "#8888aa", marginBottom: 5 }}>{ss.desc}</div>
-                    <ImgSlot sid={s.id} idx={i} imgs={imgs} setImgs={setImgs} />
+                    <div style={{ fontSize: 10, fontWeight: 700, color: "#6366f1", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>{ss.label}</div>
+                    <Img src={ss.img} alt={ss.label} />
                   </div>
                 ))}
               </div>
@@ -239,9 +203,9 @@ export default function App() {
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", maxWidth: 920, marginTop: 12 }}>
-        {btn("Previous", cur === 0, () => setCur(c => c - 1))}
+        <button onClick={() => setCur(c => c - 1)} disabled={cur === 0} style={{ padding: "8px 18px", borderRadius: 8, border: "1px solid #3a3a6a", background: "transparent", color: cur === 0 ? "#444" : "#aaa", cursor: cur === 0 ? "not-allowed" : "pointer", fontSize: 13 }}>Previous</button>
         <span style={{ fontSize: 11, color: "#5555aa" }}>{cur + 1} / {slides.length}</span>
-        {btn("Next", cur === slides.length - 1, () => setCur(c => c + 1))}
+        <button onClick={() => setCur(c => c + 1)} disabled={cur === slides.length - 1} style={{ padding: "8px 18px", borderRadius: 8, border: "1px solid #3a3a6a", background: "transparent", color: cur === slides.length - 1 ? "#444" : "#aaa", cursor: cur === slides.length - 1 ? "not-allowed" : "pointer", fontSize: 13 }}>Next</button>
       </div>
     </div>
   );
